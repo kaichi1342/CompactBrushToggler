@@ -112,12 +112,8 @@ You would need to switch to a different brush and back for it to properly reflec
 ### Download
 - **[Source](https://github.com/kaichi1342/CompactBrushToggler)**
 
-For Krita 6.0.x
-- **[V.1.0.0b - ZIP](https://github.com/kaichi1342/CompactBrushToggler/archive/refs/heads/v.1.0.0b.zip)**
-
-
-For Krita 5.2.x (Last Version Maintained for 5.2.x)
-- **[V.1.0.0 - ZIP](https://github.com/kaichi1342/CompactBrushToggler/archive/refs/heads/v.1.0.0.zip)**
+For Krita 5.3.x, Krita 6.0.x
+- **[V.1.0.0c - ZIP](https://github.com/kaichi1342/CompactBrushToggler/archive/refs/heads/v.1.0.0c.zip)** 
 
 For Krita 5.1.x (Last Version Maintained for 5.1.x)
 - **[V.0.1.6 - ZIP](https://github.com/kaichi1342/CompactBrushToggler/archive/refs/heads/v.0.1.6b.zip)**
@@ -135,6 +131,10 @@ if not enable it by going to Settings -> Configure Krita -> **Python Plugin Mana
 
 
 ### Tested Platforms
+V. 1.0.0c
+- Krita 6.1 prealpha
+- Krita 5.3 
+
 V. 1.0.0b
 - Krita 6.0 
 
