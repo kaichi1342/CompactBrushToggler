@@ -28,13 +28,26 @@ import os, math, json
 import xml.etree.ElementTree as ET
 
 from krita import *
-from PyQt6.QtCore import (  QItemSelectionModel, QSize, QTimer, Qt, pyqtSignal, QLocale, qDebug, qWarning )
- 
-from PyQt6.QtWidgets import (
-    QApplication, QCheckBox, QListView,
-    QFrame,QWidget, QDoubleSpinBox,QMainWindow,
-    QComboBox, QMessageBox, QRadioButton  
-)
+
+
+try:
+    from PyQt6.QtCore import (  
+        QItemSelectionModel, QSize, QTimer, Qt, pyqtSignal, QLocale, qDebug, qWarning 
+    )
+    from PyQt6.QtWidgets import (
+        QApplication, QCheckBox, QListView,
+        QFrame,QWidget, QDoubleSpinBox,QMainWindow,
+        QComboBox, QMessageBox, QRadioButton  
+    )
+except ImportError:
+    from PyQt5.QtCore import (  
+        QItemSelectionModel, QSize, QTimer, Qt, pyqtSignal, QLocale, qDebug, qWarning 
+    )
+    from PyQt5.QtWidgets import (
+        QApplication, QCheckBox, QListView,
+        QFrame,QWidget, QDoubleSpinBox,QMainWindow,
+        QComboBox, QMessageBox, QRadioButton  
+    ) 
  
 import xml.etree.ElementTree as ET
 
@@ -164,6 +177,11 @@ class CBT_Toggler():
     #----------------------------------------------------#
     
     def loadBrushInfo(self ):    
+        canvas = Krita.instance().activeWindow().activeView().canvas()
+        if(canvas is None):
+            return None 
+
+    
         cur_brush = Krita.instance().activeWindow().activeView().currentBrushPreset() 
         self.cur_size  = Krita.instance().activeWindow().activeView().brushSize()
 
@@ -316,7 +334,7 @@ class CBT_Toggler():
                         sub_param.text = new_value
         
 
-        QtCore.qDebug("soak value" + new_value + " -->  " + is_enabled_hairy ) 
+        #QtCore.qDebug("soak value" + new_value + " -->  " + is_enabled_hairy ) 
         if brush_property.sub_name == "HairyInk/soak" and new_value == "false":
             for sub_param in presetTree.findall('param'):
                 if sub_param.get('name') == "HairyInk/enabled":
@@ -350,6 +368,7 @@ class CBT_Toggler():
 
                 xmlbrushdef = ET.tostring(brushdef, encoding="unicode")
                 param.text = xmlbrushdef
+                
 
         presetXMLString = ET.tostring(presetTree, encoding="unicode")
         preset.fromXML(presetXMLString)

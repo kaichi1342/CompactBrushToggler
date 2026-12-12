@@ -26,7 +26,10 @@
 
  
 
-from PyQt6.QtCore import (  QLocale )
+try:
+    from PyQt6.QtCore import (  QLocale ) 
+except ImportError:
+    from PyQt5.QtCore import ( QLocale ) 
 
 
 class CBT_Translation():

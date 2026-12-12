@@ -25,13 +25,15 @@
 # -----------------------------------------------------------------------------
 
 import os
+ 
+try:
+    from PyQt6.QtCore import ( QSize )
+    from PyQt6.QtGui import ( QIcon ) 
+except ImportError:
+    from PyQt5.QtCore import ( QSize )
+    from PyQt5.QtGui import ( QIcon )  
 
-from PyQt6.QtCore import (
-    QSize
-)
-from PyQt6.QtGui import (
-    QIcon 
-) 
+
 
 class CBT_Icons():
     icon_names = [

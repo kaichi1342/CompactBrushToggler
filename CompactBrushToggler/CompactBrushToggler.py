@@ -28,22 +28,41 @@
 import krita 
 import time, os
  
-from PyQt6 import  uic
 
-from PyQt6.QtCore import (
-    QSize, QTimer, Qt, pyqtSignal
-)
-from PyQt6.QtGui import (
-    QPalette
-)
-from PyQt6.QtWidgets import (
-    QApplication,
-    QWidget, QLabel, QSlider,
-    QVBoxLayout,  QHBoxLayout,  QGridLayout,  
-    QPushButton,QDoubleSpinBox,  
-    QToolButton, QSizePolicy 
-)
+try:
+    from PyQt6 import  uic
 
+    from PyQt6.QtCore import (
+        QSize, QTimer, Qt, pyqtSignal
+    )
+    from PyQt6.QtGui import (
+        QPalette
+    )
+    from PyQt6.QtWidgets import (
+        QApplication,
+        QWidget, QLabel, QSlider,
+        QVBoxLayout,  QHBoxLayout,  QGridLayout,  
+        QPushButton,QDoubleSpinBox,  
+        QToolButton, QSizePolicy 
+    )
+
+except ImportError:
+    from PyQt5 import  uic
+
+    from PyQt5.QtCore import (
+        QSize, QTimer, Qt, pyqtSignal
+    )
+    from PyQt5.QtGui import (
+        QPalette
+    )
+    from PyQt5.QtWidgets import (
+        QApplication,
+        QWidget, QLabel, QSlider,
+        QVBoxLayout,  QHBoxLayout,  QGridLayout,  
+        QPushButton,QDoubleSpinBox,  
+        QToolButton, QSizePolicy 
+    )
+ 
 
 from .CBT_Icons import * 
 from .CBT_Toggler import * 
@@ -86,8 +105,8 @@ class CompactBrushToggler(DockWidget):
 
         self.createdActions = False
 
-        self.theme      = "dark"
-        self.theme_signal  = False 
+        self.theme          = "dark"
+        self.theme_signal   = False 
 
         self.toggler    = CBT_Toggler(self, self.theme_color) 
         self.toggler.setTheme(self.theme)
@@ -98,8 +117,6 @@ class CompactBrushToggler(DockWidget):
         self.setUI_H() 
 
     def setUI_H(self):
- 
-        
         self.timer = QTimer() 
         self.BrushFade           = CBTDoubleSpinBox() 
         self.BrushFade.setRange(0, 1.0)
